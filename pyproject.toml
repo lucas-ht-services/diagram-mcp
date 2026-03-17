@@ -5,6 +5,10 @@ description = "A MCP service to generate diagrams"
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "fastapi>=0.115",
+    "fastmcp>=2.5",
+    "diagrams>=0.24.2",
+    "colorama>=0.4.6",
 ]
 
 [dependency-groups]
@@ -33,6 +37,7 @@ select = [
 ignore = [
     "ANN401", # Dynamically typed expressions (Any) are disallowed
     "E501",   # Line too long (handled by formatter)
+    "TC001",  # Models used as FastMCP tool annotations must be available at runtime
 ]
 fixable = ["ALL"]
 unfixable = []
