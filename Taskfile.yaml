@@ -1,8 +1,5 @@
 version: "3"
 
-dotenv:
-  - .env
-
 tasks:
   dev:
     desc: Start the application in development mode
@@ -10,7 +7,7 @@ tasks:
 
   up:
     desc: Start the application
-    cmd: docker compose up --build --detached
+    cmd: docker compose up --build --detach
 
   down:
     desc: Stop the application
@@ -18,4 +15,4 @@ tasks:
 
   logs:
     desc: View application logs
-    cmd: docker compose logs -f
+    cmd: docker compose logs --follow
