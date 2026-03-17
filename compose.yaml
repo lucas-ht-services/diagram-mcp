@@ -1,0 +1,7 @@
+services:
+  diagram-mcp:
+    build:
+      dockerfile: Dockerfile
+    environment:
+      TZ: ${TZ-UTC}
+    restart: always

@@ -1,0 +1,21 @@
+version: "3"
+
+dotenv:
+  - .env
+
+tasks:
+  dev:
+    desc: Start the application in development mode
+    cmd: docker compose up --build
+
+  up:
+    desc: Start the application
+    cmd: docker compose up --build --detached
+
+  down:
+    desc: Stop the application
+    cmd: docker compose down
+
+  logs:
+    desc: View application logs
+    cmd: docker compose logs -f
