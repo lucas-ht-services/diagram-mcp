@@ -16,11 +16,14 @@ RUN --mount=type=cache,target=/root/.cache/uv                       \
 
 FROM debian:bookworm-slim
 
-RUN apt-get update                                  \
-    && apt-get install -y --no-install-recommends   \
-    graphviz ca-certificates                        \
-                                                    \
+RUN apt-get update && apt-get install -y --no-install-recommends    \
+    ca-certificates                                                 \
+    build-essential                                                 \
+    curl                                                            \
+                                                                    \
     && rm -rf /var/lib/apt/lists/*
+
+RUN curl -fsSL https://d2lang.com/install.sh | sh -s -- --prefix=/usr/local
 
 RUN useradd --create-home --uid 65532 --user-group nonroot
 
