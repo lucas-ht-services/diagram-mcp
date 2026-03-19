@@ -12,6 +12,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest>=8.0",
     "ruff>=0.15.2",
 ]
 scripts = [
@@ -20,6 +21,9 @@ scripts = [
     "pydantic-settings>=2.9"
 ]
 
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
