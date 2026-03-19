@@ -2,12 +2,13 @@ import subprocess
 
 from fastmcp.utilities.types import Image
 
-from app.app import mcp
+from app.mcp import mcp
 
 
 @mcp.tool()
 def generate_diagram(title: str, d2_source: str, theme: int | None = None) -> Image:
-    """Generate a diagram from D2 markup.
+    """
+    Generate a diagram from D2 markup.
 
     D2 is a declarative diagram language. See https://d2lang.com for syntax.
 

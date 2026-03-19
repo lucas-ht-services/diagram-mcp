@@ -1,6 +1,7 @@
-from app.core.lifespan.lifespan import lifespan
+from app.core.lifespan.lifespan import fastapi_lifespan, fastmcp_lifespan
 
 
 __all__ = [
-    "lifespan",
+    "fastapi_lifespan",
+    "fastmcp_lifespan",
 ]
