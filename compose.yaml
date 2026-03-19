@@ -1,9 +1,36 @@
 services:
-  diagram-mcp:
+  app:
     build:
-      dockerfile: Dockerfile
+      context: services/app
     environment:
       TZ: ${TZ-UTC}
+      DEBUG: ${DEBUG-false}
     ports:
       - "8000:8000"
+    volumes:
+      - assets:/app/assets:ro
+      - ./icon-kinds.toml:/app/icon-kinds.toml:ro
+      - ./icon-sources.toml:/app/icon-sources.toml:ro
     restart: always
+    develop:
+      watch:
+        - action: sync
+          path: services/app/app
+          target: /app/app
+        - action: rebuild
+          path: services/app/pyproject.toml
+
+  sync-icons:
+    build:
+      context: services/sync-icons
+    environment:
+      TZ: ${TZ-UTC}
+      OPENAI_API_KEY: ${OPENAI_API_KEY-}
+    volumes:
+      - assets:/app/assets:rw
+      - ./icon-kinds.toml:/app/icon-kinds.toml:ro
+      - ./icon-sources.toml:/app/icon-sources.toml:ro
+    profiles: [tools]
+
+volumes:
+  assets:

@@ -3,7 +3,7 @@ import sys
 
 import uvicorn
 
-from app.core.config import ASSETS_DIR
+from app.core.config import ASSETS_DIR, settings
 from app.core.logging import setup_logging
 
 
@@ -23,6 +23,7 @@ def main() -> None:
         host="0.0.0.0",
         port=8000,
         workers=4,
+        reload=settings.debug,
         log_config=None,
     )
 

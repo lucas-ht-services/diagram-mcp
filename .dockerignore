@@ -11,10 +11,7 @@ LICENSE
 docs/
 
 # Docker
-dockerfiles/
 .dockerignore
-Dockerfile
-Dockerfile.*
 compose.yaml
 compose.*.yaml
 

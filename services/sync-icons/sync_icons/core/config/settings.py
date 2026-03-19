@@ -7,17 +7,17 @@ from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, CliSuppress, SettingsConfigDict
 
 
-REPO_ROOT = Path(__file__).resolve().parents[4]
-ASSETS_DIR = REPO_ROOT / "assets" / "icons"
-SOURCES_TOML = REPO_ROOT / "icon-sources.toml"
-ICON_KINDS_TOML = REPO_ROOT / "icon-kinds.toml"
+SERVICE_ROOT = Path(__file__).resolve().parents[3]
+ASSETS_DIR = SERVICE_ROOT / "assets" / "icons"
+SOURCES_TOML = SERVICE_ROOT / "icon-sources.toml"
+ICON_KINDS_TOML = SERVICE_ROOT / "icon-kinds.toml"
 
 MAX_SVG_SIZE = 200 * 1024  # 200 KB
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=REPO_ROOT / ".env",
+        env_file=SERVICE_ROOT / ".env",
         env_file_encoding="utf-8",
         extra="ignore",
         cli_parse_args=True,

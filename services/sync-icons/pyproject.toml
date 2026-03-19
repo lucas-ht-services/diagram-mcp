@@ -1,29 +1,19 @@
 [project]
-name = "diagram-mcp"
+name = "diagram-mcp-sync-icons"
 version = "0.1.0"
-description = "A MCP service to generate diagrams"
-readme = "README.md"
+description = "Icon synchronization tool for diagram-mcp"
 requires-python = ">=3.14"
 dependencies = [
-    "fastapi>=0.115",
-    "fastmcp>=2.5",
+    "httpx>=0.28",
+    "openai>=1.70",
+    "pydantic-settings>=2.9",
     "colorama>=0.4.6",
 ]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0",
     "ruff>=0.15.2",
 ]
-scripts = [
-    "httpx>=0.28",
-    "openai>=1.70",
-    "pydantic-settings>=2.9"
-]
-
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
@@ -47,7 +37,7 @@ select = [
 ignore = [
     "ANN401", # Dynamically typed expressions (Any) are disallowed
     "E501",   # Line too long (handled by formatter)
-    "TC001",  # Models used as FastMCP tool annotations must be available at runtime
+    "TC001",  # Models used at runtime must not be behind TYPE_CHECKING
 ]
 fixable = ["ALL"]
 unfixable = []

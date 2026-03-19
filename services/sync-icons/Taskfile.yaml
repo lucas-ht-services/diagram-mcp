@@ -1,0 +1,14 @@
+version: "3"
+
+tasks:
+  sync:
+    desc: Sync icon packs from upstream sources
+    cmd: uv run python -m sync_icons {{.CLI_ARGS}}
+
+  lint:
+    desc: Run linting
+    cmd: uv run --group dev ruff check {{.CLI_ARGS}}
+
+  format:
+    desc: Run formatting
+    cmd: uv run --group dev ruff format {{.CLI_ARGS}}

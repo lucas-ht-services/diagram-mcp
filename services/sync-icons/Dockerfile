@@ -18,12 +18,13 @@ FROM debian:bookworm-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends    \
     ca-certificates                                                 \
-    build-essential                                                 \
+    git                                                             \
     curl                                                            \
+    nodejs                                                          \
+    npm                                                             \
                                                                     \
+    && npm install -g svgo                                          \
     && rm -rf /var/lib/apt/lists/*
-
-RUN curl -fsSL https://d2lang.com/install.sh | sh -s -- --prefix=/usr/local
 
 RUN useradd --create-home --uid 65532 --user-group nonroot
 
@@ -31,29 +32,22 @@ ENV PATH="/.venv/bin:$PATH"         \
     PYTHONUNBUFFERED=1              \
     PYTHONDONTWRITEBYTECODE=1       \
     PYTHONHASHSEED=random           \
-    PYTHONFAULTHANDLER=1            \
-                                    \
-    WEB_CONCURRENCY=4               \
-    FORWARDED_ALLOW_IPS="*"
+    PYTHONFAULTHANDLER=1
 
 COPY --chown=nonroot:nonroot --from=build /python /python
 COPY --chown=nonroot:nonroot --from=build /.venv /.venv
-COPY --chown=nonroot:nonroot . /app
+COPY --chown=nonroot:nonroot sync_icons/ /app/sync_icons/
+RUN mkdir -p /app/assets && chown nonroot:nonroot /app/assets
 
 USER nonroot
 
-EXPOSE 8000
-
-HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
-    CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/').read()"]
-
 WORKDIR /app
-CMD ["python", "main.py"]
+ENTRYPOINT ["python", "-m", "sync_icons"]
 
 
-LABEL org.opencontainers.image.title="diagram-mcp"                                          \
-    org.opencontainers.image.source="https://github.com/lucas-ht-services/diagram-mcp"      \
-    org.opencontainers.image.description="Diagram MCP"                                      \
-                                                                                            \
-    org.opencontainers.image.vendor="lucas-ht-services"                                     \
+LABEL org.opencontainers.image.title="diagram-mcp-sync-icons"                                  \
+    org.opencontainers.image.source="https://github.com/lucas-ht-services/diagram-mcp"         \
+    org.opencontainers.image.description="Diagram MCP - Icon Sync"                             \
+                                                                                               \
+    org.opencontainers.image.vendor="lucas-ht-services"                                        \
     org.opencontainers.image.authors="lucas-ht"

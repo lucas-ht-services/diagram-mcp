@@ -1,26 +1,39 @@
 version: "3"
 
+includes:
+  app:
+    taskfile: services/app/Taskfile.yaml
+    dir: services/app
+  sync-icons:
+    taskfile: services/sync-icons/Taskfile.yaml
+    dir: services/sync-icons
+
 tasks:
   dev:
     desc: Start the application in development mode
-    cmd: docker compose up --build
+    cmd: DEBUG=true docker compose --profile tools up --build
 
   up:
     desc: Start the application
-    cmd: docker compose up --build --detach
+    cmd: docker compose --profile tools up --build --detach
 
   down:
     desc: Stop the application
-    cmd: docker compose down
-
-  logs:
-    desc: View application logs
-    cmd: docker compose logs --follow
+    cmd: docker compose --profile tools down
 
   test:
-    desc: Run tests
-    cmd: uv run --group dev pytest {{.CLI_ARGS}}
+    desc: Run all tests
+    cmds:
+      - task: app:test
 
-  icons:
-    desc: Sync icon packs from upstream sources
-    cmd: uv run --group scripts python -m scripts.sync_icons {{.CLI_ARGS}}
+  lint:
+    desc: Run linting on all services
+    cmds:
+      - task: app:lint
+      - task: sync-icons:lint
+
+  format:
+    desc: Run formatting on all services
+    cmds:
+      - task: app:format
+      - task: sync-icons:format

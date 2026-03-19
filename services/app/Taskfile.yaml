@@ -1,0 +1,14 @@
+version: "3"
+
+tasks:
+  test:
+    desc: Run tests
+    cmd: uv run --group dev pytest {{.CLI_ARGS}}
+
+  lint:
+    desc: Run linting
+    cmd: uv run --group dev ruff check {{.CLI_ARGS}}
+
+  format:
+    desc: Run formatting
+    cmd: uv run --group dev ruff format {{.CLI_ARGS}}

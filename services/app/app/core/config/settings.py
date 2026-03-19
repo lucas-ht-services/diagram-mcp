@@ -7,10 +7,10 @@ from pydantic import Field
 from pydantic_settings import BaseSettings
 
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-ASSETS_DIR = REPO_ROOT / "assets" / "icons"
-SOURCES_TOML = REPO_ROOT / "icon-sources.toml"
-ICON_KINDS_TOML = REPO_ROOT / "icon-kinds.toml"
+SERVICE_ROOT = Path(__file__).resolve().parents[3]
+ASSETS_DIR = SERVICE_ROOT / "assets" / "icons"
+SOURCES_TOML = SERVICE_ROOT / "icon-sources.toml"
+ICON_KINDS_TOML = SERVICE_ROOT / "icon-kinds.toml"
 
 
 class Settings(BaseSettings):
