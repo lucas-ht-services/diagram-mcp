@@ -1,31 +1,48 @@
-import subprocess
+from typing import Annotated
 
+from fastmcp import Context  # noqa: TC002
 from fastmcp.utilities.types import Image
+from pydantic import Field
 
+from app.core.diagram import DiagramSpec, compile_spec, render_d2
+from app.core.icons import IconRegistry
 from app.mcp import mcp
 
 
 @mcp.tool()
-def generate_diagram(title: str, d2_source: str, theme: int | None = None) -> Image:
+def generate_diagram(
+    ctx: Context,
+    spec: Annotated[
+        DiagramSpec,
+        Field(
+            description=(
+                "Diagram specification. Define nodes with shapes and icons, "
+                "edges with labels and styles, and groups to organize nodes into containers. "
+                "Use icon IDs from search_icons (e.g. 'aws/ec2') for node/group icons."
+            ),
+        ),
+    ],
+) -> Image:
     """
-    Generate a diagram from D2 markup.
+    Generate a diagram from a structured specification.
 
-    D2 is a declarative diagram language. See https://d2lang.com for syntax.
-
-    Args:
-        title: Diagram title (used as the top-level label).
-        d2_source: D2 source code defining the diagram. eg. `a -> b` for a simple directed edge from node "a" to node "b".
-        theme: Optional D2 theme ID (0=default, 1=neutral grey, 3=grape, etc.).
+    Compiles the spec into D2 source and renders it.
+    Use search_icons to find icon IDs, then reference them in node/group specs.
+    Supports shapes, styled edges (solid/dashed/dotted/animated), groups, themes, and sketch mode.
     """
-    source = f"title: {title}\n{d2_source}"
+    registry: IconRegistry = ctx.lifespan_context["icon_registry"]
 
-    cmd = ["d2", "-", "-"]
-    if theme is not None:
-        cmd.insert(1, f"--theme={theme}")
+    def icon_resolver(icon_id: str) -> str | None:
+        icon = registry.get(icon_id)
+        return icon.path if icon else None
 
-    result = subprocess.run(cmd, input=source, capture_output=True, text=True, check=False)
-    if result.returncode != 0:
-        msg = f"D2 rendering failed: {result.stderr.strip()}"
-        raise RuntimeError(msg)
+    source = compile_spec(spec, icon_resolver)
+    output = render_d2(
+        source,
+        theme=spec.theme,
+        sketch=spec.sketch,
+        pad=spec.pad,
+        output_format=spec.format.value,
+    )
 
-    return Image(data=result.stdout.encode(), format="svg")
+    return Image(data=output, format=spec.format.value)
