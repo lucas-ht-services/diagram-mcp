@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .core.config import ASSETS_DIR, get_settings, load_sources
 from .core.logging import setup_logging
+from .core.logging.progress import ProgressBar
 from .packs import ALL_PROCESSORS
 from .process.registry import write_global_index
 
@@ -17,6 +18,7 @@ logger = logging.getLogger("sync_icons")
 def _process_pack(
     pack_name: str,
     sources: dict,
+    pbar: ProgressBar,
 ) -> tuple[str, list | None]:
     processor_cls = ALL_PROCESSORS[pack_name]
     tmp_dir = Path(tempfile.mkdtemp(prefix=f"sync_icons_{pack_name}_"))
@@ -27,7 +29,7 @@ def _process_pack(
             return pack_name, None
 
         processor = processor_cls(sources[pack_name], tmp_dir)
-        icons = processor.run()
+        icons = processor.run(pbar=pbar)
         logger.info("[%s] Synced %d icons", pack_name, len(icons))
         return pack_name, icons
     except Exception:
@@ -60,8 +62,10 @@ def main() -> None:
     all_icons: dict[str, list] = {}
     failed: list[str] = []
 
+    pbar = ProgressBar()
+
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {pool.submit(_process_pack, name, sources): name for name in pack_names}
+        futures = {pool.submit(_process_pack, name, sources, pbar): name for name in pack_names}
         for future in as_completed(futures):
             pack_name, icons = future.result()
             if icons is not None:

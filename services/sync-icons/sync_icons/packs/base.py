@@ -1,10 +1,12 @@
+from __future__ import annotations
+
 import hashlib
 import logging
 import re
 import shutil
 from abc import ABC, abstractmethod
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from ..core.config import ASSETS_DIR
 from ..models import IconEntry
@@ -12,6 +14,10 @@ from ..process.aliases import generate_aliases
 from ..process.kinds import generate_kinds
 from ..process.registry import write_pack_metadata
 from ..process.svg import optimize_svgo, sanitize_svg, validate_svg
+
+
+if TYPE_CHECKING:
+    from ..core.logging.progress import ProgressBar
 
 
 logger = logging.getLogger("sync_icons")
@@ -70,7 +76,7 @@ class PackProcessor(ABC):
             aliases.append(slug_readable)
         return aliases
 
-    def run(self) -> list[IconEntry]:
+    def run(self, *, pbar: ProgressBar | None = None) -> list[IconEntry]:
         """
         Execute the full pipeline and return the list of written icons.
         """
@@ -80,6 +86,9 @@ class PackProcessor(ABC):
 
         selected = self.select_variant(candidates)
         logger.debug("[%s] Selected %d icons", self.name, len(selected))
+
+        if pbar is not None:
+            pbar.add_total(len(selected))
 
         pack_dir = ASSETS_DIR / self.name
         pack_dir.mkdir(parents=True, exist_ok=True)
@@ -91,6 +100,9 @@ class PackProcessor(ABC):
             logger.warning("[%s] svgo not available, skipping optimization", self.name)
 
         for svg_path in selected:
+            if pbar is not None:
+                pbar.update()
+
             entry = self.build_entry(svg_path)
             if entry.slug in seen_slugs:
                 continue
