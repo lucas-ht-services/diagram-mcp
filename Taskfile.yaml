@@ -16,3 +16,7 @@ tasks:
   logs:
     desc: View application logs
     cmd: docker compose logs --follow
+
+  icons:
+    desc: Sync icon packs from upstream sources
+    cmd: uv run --group scripts python -m scripts.sync_icons {{.CLI_ARGS}}

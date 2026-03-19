@@ -1,0 +1,47 @@
+# Icon pack source definitions.
+
+[aws]
+method = "zip"
+url = "https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/architecture/approved/architecture-icons/Icon-package_01302026.31b40d126ed27079b708594940ad577a86150582.zip"
+glob = "**/*_64.svg"
+license = "AWS proprietary"
+
+[azure]
+method = "zip"
+url = "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V21.zip"
+glob = "**/*.svg"
+license = "Microsoft proprietary"
+
+[gcp]
+method = "git"
+repo = "https://github.com/AwesomeLogos/google-cloud-icons.git"
+glob = "**/*.svg"
+license = "Apache-2.0 (community mirror)"
+
+[simple_icons]
+method = "git"
+repo = "https://github.com/simple-icons/simple-icons.git"
+glob = "icons/*.svg"
+metadata = "data/simple-icons.json"
+license = "CC0-1.0"
+
+[cncf]
+method = "git-sparse"
+repo = "https://github.com/cncf/artwork.git"
+sparse_paths = ["projects/*/icon/color"]
+glob = "projects/*/icon/color/*-icon-color.svg"
+license = "Apache-2.0"
+
+[k8s]
+method = "git-sparse"
+repo = "https://github.com/kubernetes/community.git"
+sparse_paths = ["icons/svg"]
+glob = "icons/svg/**/*.svg"
+license = "CC-BY-4.0"
+
+[lucide]
+method = "git"
+repo = "https://github.com/lucide-icons/lucide.git"
+glob = "icons/*.svg"
+metadata_glob = "icons/*.json"
+license = "ISC"

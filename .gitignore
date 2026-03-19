@@ -1,5 +1,8 @@
 ### Python ###
 
+# Generated icon assets (fetched from third-party sources)
+assets/icons/
+
 # VS Code settings
 .vscode/
 
