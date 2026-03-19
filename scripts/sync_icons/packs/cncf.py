@@ -49,7 +49,7 @@ class CncfPackProcessor(PackProcessor):
         slug = self.normalize_name(path)
         project = self._extract_project(path)
         aliases = self._build_aliases(slug, original_name=project)
-        return IconEntry(slug=slug, source_path=str(path), kind="cncf-project", aliases=aliases)
+        return IconEntry(slug=slug, source_path=str(path), aliases=aliases)
 
     @staticmethod
     def _extract_project(path: Path) -> str | None:

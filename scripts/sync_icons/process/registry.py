@@ -28,7 +28,7 @@ def write_pack_metadata(
     for icon in sorted(icons, key=lambda i: i.slug):
         icons_dict[icon.slug] = {
             "path": f"icons/{pack}/{icon.slug}.svg",
-            "kind": icon.kind,
+            "kinds": icon.kinds,
             "aliases": icon.aliases,
         }
 

@@ -1,0 +1,97 @@
+# Icon pack kinds definitions.
+
+[[kinds]]
+name = "ai-ml"
+description = "Artificial intelligence, machine learning, NLP, computer vision"
+
+[[kinds]]
+name = "analytics"
+description = "Data analytics, BI, visualization, data pipelines, streaming"
+
+[[kinds]]
+name = "blockchain"
+description = "Blockchain, ledger, Web3, crypto services"
+
+[[kinds]]
+name = "brand"
+description = "Company or product logos and brand marks"
+
+[[kinds]]
+name = "business"
+description = "Business applications, productivity, collaboration, CRM, ERP"
+
+[[kinds]]
+name = "cloud-service"
+description = "General cloud platform services not fitting a specific category"
+
+[[kinds]]
+name = "compute"
+description = "Virtual machines, serverless functions, batch processing, HPC"
+
+[[kinds]]
+name = "containers"
+description = "Container runtimes, orchestration, registries, Kubernetes services"
+
+[[kinds]]
+name = "cost-management"
+description = "Cloud billing, cost optimization, budgets, pricing tools"
+
+[[kinds]]
+name = "database"
+description = "SQL, NoSQL, caching, in-memory stores, data warehouses, graph databases"
+
+[[kinds]]
+name = "developer-tools"
+description = "IDEs, CI/CD, code repositories, SDKs, CLIs, debugging, build tools"
+
+[[kinds]]
+name = "frontend"
+description = "Frontend frameworks, web hosting, mobile development, app platforms"
+
+[[kinds]]
+name = "games"
+description = "Game development, game engines, game hosting services"
+
+[[kinds]]
+name = "integration"
+description = "Message queues, event buses, API gateways, workflow orchestration"
+
+[[kinds]]
+name = "iot"
+description = "Internet of Things platforms, device management, edge computing"
+
+[[kinds]]
+name = "management"
+description = "Cloud management, monitoring, logging, governance, compliance"
+
+[[kinds]]
+name = "media"
+description = "Video, audio, image processing, transcoding, streaming, CDN"
+
+[[kinds]]
+name = "migration"
+description = "Cloud migration, data transfer, hybrid-cloud connectivity"
+
+[[kinds]]
+name = "networking"
+description = "Load balancers, DNS, VPN, firewalls, CDN, service mesh, VPC"
+
+[[kinds]]
+name = "quantum"
+description = "Quantum computing platforms and simulators"
+
+[[kinds]]
+name = "satellite"
+description = "Satellite communication and ground station services"
+
+[[kinds]]
+name = "security"
+description = "Identity, access management, encryption, secrets, firewalls, WAF"
+
+[[kinds]]
+name = "storage"
+description = "Object storage, file systems, block storage, backup, archival"
+
+[[kinds]]
+name = "ui"
+description = "General-purpose UI icons, shapes, symbols, and interface elements"

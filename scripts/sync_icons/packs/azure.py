@@ -39,4 +39,4 @@ class AzurePackProcessor(PackProcessor):
         original = re.sub(r"^\d+-icon-service-", "", path.stem)
         original = re.sub(r"^\d+-", "", original)
         aliases = self._build_aliases(slug, original_name=original)
-        return IconEntry(slug=slug, source_path=str(path), kind="cloud-service", aliases=aliases)
+        return IconEntry(slug=slug, source_path=str(path), aliases=aliases)

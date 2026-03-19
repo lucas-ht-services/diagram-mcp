@@ -4,7 +4,7 @@ from pydantic import BaseModel, Field
 class IconEntry(BaseModel):
     slug: str
     source_path: str
-    kind: str = "icon"
+    kinds: list[str] = Field(default_factory=list)
     aliases: list[str] = Field(default_factory=list)
 
 

@@ -75,7 +75,7 @@ def _generate_batch(
     entries: list[IconEntry],
     pack: str,
 ) -> dict[str, list[str]]:
-    icons_desc = ", ".join(f"{e.slug} ({e.kind})" for e in entries)
+    icons_desc = ", ".join(f"{e.slug} ({', '.join(e.kinds)})" for e in entries)
     user_prompt = f"Pack: {pack}\n\nGenerate aliases for these icons:\n{icons_desc}"
 
     try:

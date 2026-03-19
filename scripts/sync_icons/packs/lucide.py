@@ -43,7 +43,7 @@ class LucidePackProcessor(PackProcessor):
         aliases = list(meta.get("tags", []))
         categories = meta.get("categories", [])
         aliases.extend(categories)
-        return IconEntry(slug=slug, source_path=str(path), kind="ui", aliases=aliases)
+        return IconEntry(slug=slug, source_path=str(path), aliases=aliases)
 
     def _load_metadata(self, root: Path) -> None:
         icons_dir = root / "icons"

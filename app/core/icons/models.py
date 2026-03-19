@@ -6,7 +6,7 @@ class Icon:
     id: str
     pack: str
     name: str
-    kind: str
+    kinds: tuple[str, ...]
     aliases: tuple[str, ...]
     path: str
 

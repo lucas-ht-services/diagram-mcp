@@ -9,6 +9,7 @@ from typing import Any
 from ..core.config import ASSETS_DIR
 from ..models import IconEntry
 from ..process.aliases import generate_aliases
+from ..process.kinds import generate_kinds
 from ..process.registry import write_pack_metadata
 from ..process.svg import optimize_svgo, sanitize_svg, validate_svg
 
@@ -126,6 +127,11 @@ class PackProcessor(ABC):
             if existing.stem not in current_slugs:
                 logger.info("[%s] Removing stale icon: %s", self.name, existing.name)
                 existing.unlink()
+
+        kinds_map = generate_kinds(written, self.name)
+        for entry in written:
+            if entry.slug in kinds_map:
+                entry.kinds = kinds_map[entry.slug]
 
         aliases = generate_aliases(written, self.name)
         for entry in written:

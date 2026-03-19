@@ -1,51 +1,36 @@
-from typing import Annotated, Literal
+from enum import StrEnum
+from typing import Annotated
 
 from fastmcp import Context  # noqa: TC002 - required at runtime for FastMCP injection
 from pydantic import Field
 
+from app.core.config import load_icon_kinds, load_sources
 from app.core.icons import IconRegistry
 from app.mcp import mcp
 
 
-PACK_NAMES = Literal["aws", "azure", "cncf", "gcp", "k8s", "lucide", "simple_icons"]
+# fmt: off
+# Dynamically create enums for icon packs and kinds based on the loaded registry data.
+# The syntax is kinda clunky but it ensures the enums are always up-to-date with the actual data without manual maintenance.
 
-ICON_KINDS = Literal[
-    "ai-ml",
-    "analytics",
-    "blockchain",
-    "brand",
-    "business",
-    "category",
-    "cloud-resource",
-    "cloud-service",
-    "cncf-project",
-    "compute",
-    "containers",
-    "cost-management",
-    "customer-enablement",
-    "database",
-    "developer-tools",
-    "end-user-computing",
-    "frontend",
-    "games",
-    "group",
-    "integration",
-    "iot",
-    "k8s-resource",
-    "management",
-    "media",
-    "migration",
-    "networking",
-    "quantum",
-    "satellite",
-    "security",
-    "storage",
-    "ui",
-]
+PackName = StrEnum(
+    "PackName",
+    {
+        name.upper().replace("-", "_"): name for name in sorted(load_sources().keys())
+    }
+)
+IconKind = StrEnum(
+    "IconKind",
+    {
+        kind["name"].upper().replace("-", "_"): kind["name"] for kind in load_icon_kinds()
+    }
+)
+# fmt: on
 
 
 @mcp.tool()
 def search_icons(
+    ctx: Context,
     query: Annotated[
         str,
         Field(
@@ -56,12 +41,11 @@ def search_icons(
             examples=["database", "ec2", "load balancer", "kubernetes", "github"],
         ),
     ],
-    ctx: Context,
     pack: Annotated[
-        PACK_NAMES | None,
+        PackName | None,  # type: ignore
         Field(
             default=None,
-            description=("Restrict search to a single icon pack. Omit to search across all packs."),
+            description="Restrict search to a single icon pack. Omit to search across all packs.",
         ),
     ] = None,
     limit: Annotated[
@@ -77,8 +61,8 @@ def search_icons(
     """
     Search for icons by name, alias, or category.
 
-    Fuzzy-matches the query against icon names, aliases, and kinds across all 7 icon packs
-    (~7000 icons). Returns matching icons ranked by relevance with their full ID
+    Fuzzy-matches the query against icon names, aliases, and kinds across all icon packs.
+    Returns matching icons ranked by relevance with their full ID
     (e.g. "aws/ec2") that can be used directly in diagrams.
     """
     limit = min(max(limit, 1), 100)
@@ -91,27 +75,28 @@ def search_icons(
     lines = [f'Found {len(results)} icon(s) matching "{query}":\n']
     for icon in results:
         aliases_str = ", ".join(icon.aliases[:5])
-        lines.append(f"  {icon.id} [{icon.kind}] - {aliases_str}")
+        kinds_str = ", ".join(icon.kinds)
+        lines.append(f"  {icon.id} [{kinds_str}] - {aliases_str}")
 
     return "\n".join(lines)
 
 
 @mcp.tool()
 def list_icons(
+    ctx: Context,
     pack: Annotated[
-        PACK_NAMES,
+        PackName,  # type: ignore
         Field(
             description="Icon pack to list icons from.",
             examples=["aws", "k8s", "lucide"],
         ),
     ],
-    ctx: Context,
     kind: Annotated[
-        ICON_KINDS | None,
+        IconKind | None,  # type: ignore
         Field(
             default=None,
             description=(
-                "Filter icons by category/kind within the selected pack. "
+                "Filter icons that have this kind. Icons can have multiple kinds. "
                 "Omit to list all icons in the pack."
             ),
         ),
@@ -131,7 +116,7 @@ def list_icons(
         return f'No icons found in pack "{pack}"{filter_desc}.'
 
     lines = [f'{len(results)} icon(s) in "{pack}"' + (f" [{kind}]" if kind else "") + ":\n"]
-    lines.extend(f"  {icon.id} [{icon.kind}]" for icon in results)
+    lines.extend(f"  {icon.id} [{', '.join(icon.kinds)}]" for icon in results)
 
     return "\n".join(lines)
 

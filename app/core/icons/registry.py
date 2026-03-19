@@ -41,13 +41,13 @@ class IconRegistry:
             for icon_id, entry in icons.items():
                 full_id = f"{pack_name}/{icon_id}"
                 aliases = tuple(entry.get("aliases", ()))
-                kind = str(entry.get("kind", ""))
+                kinds = tuple(entry.get("kinds", ()))
 
                 icon = Icon(
                     id=full_id,
                     pack=pack_name,
                     name=icon_id,
-                    kind=kind,
+                    kinds=kinds,
                     aliases=aliases,
                     path=str(entry.get("path", "")),
                 )
@@ -55,7 +55,8 @@ class IconRegistry:
 
                 self._search_corpus.append((icon_id.lower(), full_id))
                 self._search_corpus.append((full_id.lower(), full_id))
-                self._search_corpus.append((kind.lower(), full_id))
+                for k in kinds:
+                    self._search_corpus.append((k.lower(), full_id))
                 for alias in aliases:
                     self._search_corpus.append((alias.lower(), full_id))
 
@@ -86,7 +87,7 @@ class IconRegistry:
             icons = [i for i in icons if i.pack == pack]
         if kind:
             kind_lower = kind.lower()
-            icons = [i for i in icons if i.kind.lower() == kind_lower]
+            icons = [i for i in icons if kind_lower in (k.lower() for k in i.kinds)]
         return sorted(icons, key=lambda i: i.id)
 
     def search(self, query: str, pack: str | None = None, limit: int = 25) -> list[Icon]:

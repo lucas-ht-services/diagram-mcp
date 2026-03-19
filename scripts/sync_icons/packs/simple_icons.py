@@ -53,7 +53,7 @@ class SimpleIconsPackProcessor(PackProcessor):
 
         aliases.extend(a for a in self._build_aliases(slug) if a not in aliases)
 
-        return IconEntry(slug=slug, source_path=str(path), kind="brand", aliases=aliases)
+        return IconEntry(slug=slug, source_path=str(path), aliases=aliases)
 
     def _load_metadata(self, root: Path) -> None:
         meta_path = root / "data" / "simple-icons.json"

@@ -10,35 +10,6 @@ from .base import PackProcessor
 if TYPE_CHECKING:
     from pathlib import Path
 
-_CATEGORY_MAP: dict[str, str] = {
-    "compute": "compute",
-    "storage": "storage",
-    "databases": "database",
-    "networking-content-delivery": "networking",
-    "security-identity": "security",
-    "analytics": "analytics",
-    "application-integration": "integration",
-    "management-tools": "management",
-    "developer-tools": "developer-tools",
-    "containers": "containers",
-    "artificial-intelligence": "ai-ml",
-    "end-user-computing": "end-user-computing",
-    "business-applications": "business",
-    "internet-of-things": "iot",
-    "media-services": "media",
-    "migration-modernization": "migration",
-    "front-end-web-mobile": "frontend",
-    "games": "games",
-    "satellite": "satellite",
-    "quantum-technologies": "quantum",
-    "blockchain": "blockchain",
-    "cloud-financial-management": "cost-management",
-    "customer-enablement": "customer-enablement",
-    "general-icons": "general",
-    "customer-experience": "customer-experience",
-    "multicloud-and-hybrid": "hybrid",
-}
-
 
 class AwsPackProcessor(PackProcessor):
     name = "aws"
@@ -100,10 +71,9 @@ class AwsPackProcessor(PackProcessor):
 
     def build_entry(self, path: Path) -> IconEntry:
         slug = self.normalize_name(path)
-        kind = self._extract_kind(path)
         full_name = self._extract_full_name(path.stem)
         aliases = self._build_aliases(slug, original_name=full_name)
-        return IconEntry(slug=slug, source_path=str(path), kind=kind, aliases=aliases)
+        return IconEntry(slug=slug, source_path=str(path), aliases=aliases)
 
     def _extract_full_name(self, stem: str) -> str | None:
         name = re.sub(r"^(Arch-Category_|Arch_|Res_)", "", stem)
@@ -112,26 +82,6 @@ class AwsPackProcessor(PackProcessor):
             return None
 
         return re.sub(r"[-_]+", " ", name).strip()
-
-    def _extract_kind(self, path: Path) -> str:
-        path_str = str(path)
-
-        if "Architecture-Group" in path_str:
-            return "group"
-        if "Category-Icons" in path_str:
-            return "category"
-        if path.stem.startswith("Res_"):
-            match = re.search(r"Res_([^/]+)/", path_str)
-            if match:
-                cat_slug = to_kebab_case(match.group(1))
-                return _CATEGORY_MAP.get(cat_slug, "cloud-resource")
-            return "cloud-resource"
-
-        match = re.search(r"Arch_([^/]+)/", path_str)
-        if match:
-            cat_slug = to_kebab_case(match.group(1))
-            return _CATEGORY_MAP.get(cat_slug, "cloud-service")
-        return "cloud-service"
 
 
 def _extract_size(stem: str) -> int:

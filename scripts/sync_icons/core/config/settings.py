@@ -9,7 +9,8 @@ from pydantic_settings import BaseSettings, CliSuppress, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 ASSETS_DIR = REPO_ROOT / "assets" / "icons"
-SOURCES_TOML = Path(__file__).resolve().parent / "sources.toml"
+SOURCES_TOML = REPO_ROOT / "icon-sources.toml"
+ICON_KINDS_TOML = REPO_ROOT / "icon-kinds.toml"
 
 MAX_SVG_SIZE = 200 * 1024  # 200 KB
 
@@ -40,6 +41,10 @@ class Settings(BaseSettings):
         default=True,
         description="Enable LLM-based alias generation",
     )
+    kinds: bool = Field(
+        default=True,
+        description="Enable LLM-based kind generation",
+    )
     openai_api_key: CliSuppress[SecretStr | None] = None
 
 
@@ -48,5 +53,12 @@ def get_settings() -> Settings:
     return Settings()
 
 
+@lru_cache(maxsize=1)
 def load_sources() -> dict[str, Any]:
     return tomllib.loads(SOURCES_TOML.read_text())
+
+
+@lru_cache(maxsize=1)
+def load_icon_kinds() -> list[dict[str, str]]:
+    data = tomllib.loads(ICON_KINDS_TOML.read_text())
+    return data.get("kinds", [])

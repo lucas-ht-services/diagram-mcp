@@ -37,4 +37,4 @@ class GcpPackProcessor(PackProcessor):
     def build_entry(self, path: Path) -> IconEntry:
         slug = self.normalize_name(path)
         aliases = self._build_aliases(slug, original_name=path.stem)
-        return IconEntry(slug=slug, source_path=str(path), kind="cloud-service", aliases=aliases)
+        return IconEntry(slug=slug, source_path=str(path), aliases=aliases)
