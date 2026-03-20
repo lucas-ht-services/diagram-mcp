@@ -22,6 +22,10 @@ class Settings(BaseSettings):
         default="DEBUG",
         description="Logging level",
     )
+    auth_token: str | None = Field(
+        default=None,
+        description="Bearer token for MCP endpoint authentication. If unset, the endpoint is open.",
+    )
 
 
 @lru_cache(maxsize=1)

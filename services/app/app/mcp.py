@@ -1,5 +1,7 @@
 from fastmcp import FastMCP as FastMCPBase
 
+from app.core.auth import get_auth_provider
+from app.core.config import settings
 from app.core.lifespan import fastmcp_lifespan
 
 
@@ -12,6 +14,7 @@ class FastMCP(FastMCPBase):
 mcp = FastMCP(
     name="diagram-mcp",
     lifespan=fastmcp_lifespan,
+    auth=get_auth_provider(settings.auth_token),
 )
 
 mcp.setup_tools()
