@@ -6,18 +6,29 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [app, sync-icons]
     defaults:
       run:
-        working-directory: services/app
+        working-directory: services/${{ matrix.service }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
 
-      - run: uv sync --group dev
+      - name: Sync dependencies
+        run: uv sync --group dev
 
       - name: Check linting
         run: uv run --group dev ruff check

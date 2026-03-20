@@ -1,11 +1,14 @@
 services:
   app:
+    image: ghcr.io/lucas-ht-services/diagram-mcp:latest
     build:
       context: services/app
     environment:
       TZ: ${TZ-UTC}
       DEBUG: ${DEBUG-false}
       AUTH_TOKEN: ${AUTH_TOKEN-}
+    expose:
+      - "8000"
     ports:
       - "8000:8000"
     volumes:
@@ -25,6 +28,7 @@ services:
           path: services/app/pyproject.toml
 
   sync-icons:
+    image: ghcr.io/lucas-ht-services/diagram-mcp-sync-icons:latest
     build:
       context: services/sync-icons
     environment:
