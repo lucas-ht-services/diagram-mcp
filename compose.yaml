@@ -9,8 +9,6 @@ services:
       AUTH_TOKEN: ${AUTH_TOKEN-}
     expose:
       - "8000"
-    ports:
-      - "8000:8000"
     volumes:
       - assets:/app/assets:ro
       - ./icon-kinds.toml:/app/icon-kinds.toml:ro
