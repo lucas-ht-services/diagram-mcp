@@ -44,6 +44,11 @@ def main() -> None:
     settings = get_settings()
     setup_logging(logging.DEBUG if settings.verbose else logging.INFO)
 
+    icons_index = ASSETS_DIR / "icons.json"
+    if not settings.clean and icons_index.exists():
+        logger.info("Icons already synced, skipping (use --clean to force)")
+        return
+
     if settings.clean and ASSETS_DIR.exists():
         logger.info("Cleaning assets directories")
         shutil.rmtree(ASSETS_DIR)

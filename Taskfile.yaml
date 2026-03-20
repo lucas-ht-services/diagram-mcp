@@ -11,15 +11,15 @@ includes:
 tasks:
   dev:
     desc: Start the application in development mode
-    cmd: DEBUG=true docker compose --profile tools up --build
+    cmd: DEBUG=true docker compose up --build
 
   up:
     desc: Start the application
-    cmd: docker compose --profile tools up --build --detach
+    cmd: docker compose up --build --detach
 
   down:
     desc: Stop the application
-    cmd: docker compose --profile tools down
+    cmd: docker compose down
 
   test:
     desc: Run all tests

@@ -12,6 +12,9 @@ services:
       - ./icon-kinds.toml:/app/icon-kinds.toml:ro
       - ./icon-sources.toml:/app/icon-sources.toml:ro
     restart: always
+    depends_on:
+      sync-icons:
+        condition: service_completed_successfully
     develop:
       watch:
         - action: sync
@@ -30,7 +33,7 @@ services:
       - assets:/app/assets:rw
       - ./icon-kinds.toml:/app/icon-kinds.toml:ro
       - ./icon-sources.toml:/app/icon-sources.toml:ro
-    profiles: [tools]
+    restart: on-failure
 
 volumes:
   assets:
