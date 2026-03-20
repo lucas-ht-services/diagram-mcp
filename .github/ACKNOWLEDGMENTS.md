@@ -3,23 +3,12 @@
 This project can optionally download third-party icon sets for diagram rendering.
 Those assets are not included in the repository. Sources and licenses:
 
-- AWS Architecture Icons (proprietary)
-  https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/architecture/approved/architecture-icons/Icon-package_01302026.31b40d126ed27079b708594940ad577a86150582.zip
-
-- Microsoft Azure Architecture Icons (proprietary)
-  https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V21.zip
-
-- Google Cloud Icons (Apache-2.0, community mirror)
-  https://github.com/AwesomeLogos/google-cloud-icons
-
-- Simple Icons (CC0-1.0)
-  https://github.com/simple-icons/simple-icons
-
-- CNCF Artwork (Apache-2.0)
-  https://github.com/cncf/artwork
-
-- Kubernetes Community Icons (CC-BY-4.0)
-  https://github.com/kubernetes/community
-
-- Lucide Icons (ISC)
-  https://github.com/lucide-icons/lucide
+| Pack | Source | License |
+| --- | --- | --- |
+| AWS | [Architecture Icons](https://aws.amazon.com/architecture/icons/) | Proprietary |
+| Azure | [Azure Icons](https://learn.microsoft.com/en-us/azure/architecture/icons/) | Proprietary |
+| GCP | [Google Cloud Icons](https://github.com/AwesomeLogos/google-cloud-icons) | Apache-2.0 |
+| Kubernetes | [k8s Community](https://github.com/kubernetes/community) | CC-BY-4.0 |
+| CNCF | [CNCF Artwork](https://github.com/cncf/artwork) | Apache-2.0 |
+| Lucide | [Lucide Icons](https://github.com/lucide-icons/lucide) | ISC |
+| Simple Icons | [Simple Icons](https://github.com/simple-icons/simple-icons) | CC0-1.0 |
